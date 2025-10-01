@@ -1,0 +1,56 @@
+{
+  "name": "homepulse",
+  "version": "1.0.0",
+  "description": "A real-time HomePulse monitoring system built with Apache Kafka and Node.js. Features event-driven architecture, live analytics, and interactive dashboards.",
+  "main": "src/index.js",
+  "scripts": {
+    "build": "node init && tsc",
+    "start": "node init && npm run build && node dist/index.js",
+    "start:dev": "node init && ts-node --transpile-only src/index.ts",
+    "launcher": "ts-node --transpile-only scripts/run_all.ts",
+    "producer": "ts-node --transpile-only src/components/producer.ts",
+    "consumer": "ts-node --transpile-only src/components/consumer.ts",
+    "stream-processor": "ts-node --transpile-only src/components/stream_processor.ts",
+    "dashboard": "ts-node --transpile-only src/services/dashboard.ts",
+    "viewer": "ts-node --transpile-only src/services/kafka_realtime_viewer.ts",
+    "web-viewer": "ts-node --transpile-only src/services/kafka_web_viewer.ts",
+    "dev": "node init && nodemon --exec \"ts-node --transpile-only\" src/index.ts",
+    "clean": "rm -rf dist",
+    "type-check": "tsc --noEmit"
+  },
+  "keywords": [
+    "kafka",
+    "nodejs",
+    "smart-home",
+    "iot",
+    "streaming",
+    "real-time",
+    "event-driven",
+    "microservices",
+    "dashboard",
+    "analytics",
+    "apache-kafka",
+    "message-broker"
+  ],
+  "author": "Muhammad Ali",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/homepulse.git"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2",
+    "kafkajs": "^2.2.4",
+    "moment": "^2.29.4"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.3",
+    "@types/node": "^24.6.1",
+    "nodemon": "^3.0.1",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  }
+}
